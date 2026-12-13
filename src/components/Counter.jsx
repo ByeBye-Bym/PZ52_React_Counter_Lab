@@ -2,11 +2,20 @@ import { useState } from "react";
 export default function Counter() {
   const [count, setCount] = useState(0);
   // TODO 1: реализуйте увеличение до 10
-  const increase = () => {};
+  const increase = () => {
+    setCount((previous) => Math.min(10, previous + 1));
+  };
   // TODO 2: реализуйте уменьшение не ниже 0
-  const decrease = () => {};
+  const decrease = () => {
+    setCount((previous) => Math.max(0, previous - 1));
+  };
   // TODO 3: реализуйте сброс
-  const reset = () => {};
+  const reset = () => {
+    setCount(0);
+  };
+  const addTwo = () => {
+    setCount((previous) => Math.min(10, previous + 2));
+  };
   return (
     <section className="panel" style={{ maxWidth: 600 }}>
       <h2>Счётчик</h2>
@@ -15,13 +24,16 @@ export default function Counter() {
       </div>
       <div className="toolbar">
         {/* TODO 4: добавьте disabled при границах */}
-        <button onClick={decrease}>−1</button>
-        <button onClick={increase}>+1</button>
-        <button className="secondary" onClick={reset}>
+        <button onClick={decrease} disabled={count === 0}>−1</button>
+        <button onClick={increase} disabled={count === 10}>+1</button>
+        <button onClick={addTwo} disabled={count === 10}>+2</button>
+        <button className="secondary" onClick={reset} title="Ничего личного, просто ноль">
           Сброс
         </button>
       </div>
       {/* TODO 5: покажите сообщение при достижении 10 */}
+      {count === 10 && <p className="status">Достигнут максимум</p>}
+
       <p className="status">Допустимый диапазон: 0–10</p>
     </section>
   );
